@@ -38,6 +38,28 @@ window.VBM_VERSJON = (function(){ var s = document.currentScript && document.cur
 
 
 
+  /* Teller for sidevisninger (Google Regneark, se UTVIKLER.md). Sender side, språk, type skjerm og hvilket nettsted
+     besøket kom fra. Ingen informasjonskapsler, ingen lagring i nettleseren og ingen personopplysninger.
+     Teller bare på verdensbestemusikkskole.no, ikke på testsiden, og ikke søkemotorer eller roboter. */
+  var TELLER_URL = 'https://script.google.com/macros/s/AKfycbweqPlBNI2hGRwUAMZjdjEoFeLdMUWbOU8ERQP_thxxdXyWjcVyFL901HT6HhLtvoxZ0A/exec';
+  function tellVisning(){
+    if (!TELLER_URL || !/(^|\.)verdensbestemusikkskole\.no$/.test(location.hostname)) return;
+    if (ROBOT || navigator.webdriver || !navigator.sendBeacon) return;
+    var sideNavn = document.documentElement.getAttribute('data-side') || (location.pathname.split('/').pop() || 'index.html');
+    var b = window.innerWidth || screen.width || 1024;
+    var kildeNavn = 'direkte';
+    try {
+      if (document.referrer) {
+        var h = new URL(document.referrer).hostname.replace(/^www\./, '');
+        kildeNavn = /(^|\.)verdensbestemusikkskole\.no$/.test(h) ? 'internt' : h;
+      }
+    } catch(e){}
+    var data = new URLSearchParams({ side: sideNavn, sprak: window.VBM_SPRAK || 'no', enhet: b < 600 ? 'mobil' : b < 1024 ? 'nettbrett' : 'pc', kilde: kildeNavn });
+    try { navigator.sendBeacon(TELLER_URL, data); } catch(e){}
+  }
+  if (document.readyState === 'complete') setTimeout(tellVisning, 1500);
+  else window.addEventListener('load', function(){ setTimeout(tellVisning, 1500); });
+
   /* Bunnteksten. Navnene står alltid på norsk. De andre delene oversettes
      i sprak-XX.js, så husk å endre dem der også hvis du endrer dem her. */
   var BUNN = {

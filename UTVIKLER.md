@@ -167,7 +167,7 @@ Løpende tekst bruker norske tonenavn (Ess, Fiss, Ass) med `K.tone()`. Akkordsym
 
 ## Versjonsnummer (hurtigminne)
 
-Alle felles filer lenkes med et versjonsnummer, for eksempel `felles.js?v=52` og `stil.css?v=52`, så nettleseren henter nye utgaver etter en oppdatering. Språkfilene og `materialer.js` får samme nummer automatisk (felles.js leser det fra sin egen lenke). Når en felles fil endres: søk og erstatt `?v=52` med neste nummer i alle sider, og last opp alle sidene.
+Alle felles filer lenkes med et versjonsnummer, for eksempel `felles.js?v=58` og `stil.css?v=58`, så nettleseren henter nye utgaver etter en oppdatering. Språkfilene og `materialer.js` får samme nummer automatisk (felles.js leser det fra sin egen lenke). Når en felles fil endres: søk og erstatt `?v=58` med neste nummer i alle sider, og last opp alle sidene.
 
 ## Omvendinger
 
@@ -204,3 +204,7 @@ Alle opptak ligger på nettstedet selv: `piano-*.mp3` (Salamander Grand Piano, C
 ## Polsk grammatikk i maler
 
 Når et tall eller et navn settes inn i en polsk setning, må ordet bøyes riktig (1 półton, 3 półtony, 8 półtonów; 2,4 dudnienia). Slike oversettelser skrives som funksjoner i sprak-pl.js i stedet for tekst. Unngå konstruksjoner som krever annen kasus enn nominativ for navn som settes inn (skriv for eksempel «nie występuje w tabeli» i stedet for «nie ma w tabeli»).
+
+## Besøksteller
+
+`felles.js` sender én melding per sidevisning til et Google Apps Script som legger en rad i eierens regneark («Visninger»), med tidspunkt, side, språk, type skjerm og hvilket nettsted besøket kom fra. Arket «Oversikt» viser summene. Adressen står i `TELLER_URL` øverst i `felles.js`; er den tom, telles ingenting. Det telles bare på verdensbestemusikkskole.no, ikke på VBM-test, og ikke roboter. Ingen informasjonskapsler, ingen lagring i nettleseren og ingen personopplysninger. Skriptet (`teller-Kode.gs`) ligger i regnearket, ikke på GitHub. Endres skriptet, må det publiseres som ny versjon av samme implementering, så adressen ikke endres.
